@@ -1,0 +1,220 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffeaa7, #dfe6e9);
+  color: #2d3436;
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+header .title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.sun-graphic {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.6));
+  animation: slowSpin 20s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+header h1 {
+  color: #636e72;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Layout container */
+.app-container {
+  width: 100%;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.top-section {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .top-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* Card Styling */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 30px;
+  flex: 1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #636e72;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #b2bec3;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #f8f9fa;
+}
+
+.search-box input:focus {
+  border-color: #74b9ff;
+}
+
+.search-box button {
+  background: #81ecec;
+  color: #2d3436;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.search-box button:hover {
+  opacity: 0.85;
+}
+
+/* History */
+.history-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #636e72;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.history-tag {
+  background: #a29bfe;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s;
+}
+
+.history-tag:hover {
+  transform: scale(1.05);
+}
+
+/* Weather Info */
+.weather-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 12px;
+  border-bottom: 1px solid #dfe6e9;
+  position: relative;
+}
+
+.weather-row.border-last {
+  border-bottom: none;
+}
+
+
+.weather-row .label {
+  font-size: 15px;
+  color: #636e72;
+  font-weight: 500;
+  position: relative;
+  padding-left: 15px;
+}
+
+.weather-row .label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 4px;
+  background-color: #81ecec;
+  border-radius: 2px;
+}
+
+.weather-row .val {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+/* Console Section */
+.terminal {
+  background: #dfe6e9;
+  border-radius: 16px;
+  padding: 25px;
+  min-height: 250px;
+  max-height: 350px;
+  overflow-y: auto;
+  font-family: "JetBrains Mono", "Courier New", Courier, monospace;
+  color: #6c5ce7;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.log-line span.icon {
+  margin-right: 10px;
+  color: #a29bfe;
+}
+
+.log-line.white {
+  color: #2d3436;
+}
